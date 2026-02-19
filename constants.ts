@@ -218,24 +218,44 @@ export const SLIDES: SlideContent[] = [
       ]
     }
   },
+  // NEW SLIDE: BLOG & SEO
+  {
+    id: 15,
+    layout: SlideLayout.SPLIT_TEXT_LEFT,
+    title: "스마트 블로그\n마케팅",
+    subtitle: "SEO & Trend Analysis",
+    number: "15",
+    theme: 'dark',
+    content: {
+      heading: "Content Optimization",
+      body: [
+        "단순한 정보 나열만으로는 부족합니다.",
+        "AI를 활용해 검색 엔진과 독자 모두를 만족시키는 고품질 블로그 콘텐츠를 작성하세요."
+      ],
+      subPoints: [
+        { title: "트렌드 반영", desc: "AI가 해당 직무 분야의 최신 뉴스, 이슈, 트렌드를 실시간으로 조사하여 글에 전문성을 더해줍니다." },
+        { title: "SEO 최적화", desc: "\"이 글의 상위 노출을 위한 최적의 키워드와 해시태그를 뽑아줘\"라고 요청하여 블로그 유입을 극대화합니다." }
+      ]
+    }
+  },
 
   // --- SECTION 3: EDUCATION ---
   {
-    id: 15,
+    id: 16,
     layout: SlideLayout.TITLE,
     title: "교육 · 평가",
     subtitle: "Gemini Canvas를 활용한 인터랙티브 학습",
-    number: "15",
+    number: "16",
     theme: 'light',
     // Students in classroom / tech
     imagePlaceholder: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1920&auto=format&fit=crop"
   },
   {
-    id: 16,
+    id: 17,
     layout: SlideLayout.MINIMAL_CENTER,
     title: "INTERACTIVE",
     subtitle: "New Learning Experience",
-    number: "16",
+    number: "17",
     theme: 'dark',
     content: {
       heading: "Change",
@@ -246,11 +266,11 @@ export const SLIDES: SlideContent[] = [
     }
   },
   {
-    id: 17,
+    id: 18,
     layout: SlideLayout.LIST,
     title: "GEMINI CANVAS",
     subtitle: "How to use",
-    number: "17",
+    number: "18",
     theme: 'light',
     content: {
       heading: "Step-by-Step",
@@ -263,11 +283,11 @@ export const SLIDES: SlideContent[] = [
     }
   },
   {
-    id: 18,
+    id: 19,
     layout: SlideLayout.SPLIT_TEXT_LEFT,
     title: "피드백 루프",
     subtitle: "Feedback Loop",
-    number: "18",
+    number: "19",
     theme: 'light',
     content: {
       heading: "Real-time Check",
@@ -280,22 +300,22 @@ export const SLIDES: SlideContent[] = [
 
   // --- SECTION 4: PLANNING & RESEARCH ---
   {
-    id: 19,
+    id: 20,
     layout: SlideLayout.TITLE,
     title: "기획 · 연구",
     subtitle: "구조적 기획과 심층 리서치",
-    number: "19",
+    number: "20",
     theme: 'light',
     // Planning / Diagrams / Papers
     imagePlaceholder: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1920&auto=format&fit=crop"
   },
   // DEEP RESEARCH
   {
-    id: 20,
+    id: 21,
     layout: SlideLayout.SPLIT_IMAGE_LEFT,
     title: "DEEP\nRESEARCH",
     subtitle: "Professional Reporting",
-    number: "20",
+    number: "21",
     theme: 'light',
     content: {
       heading: "Beyond Search",
@@ -308,15 +328,36 @@ export const SLIDES: SlideContent[] = [
     imagePlaceholder: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1920&auto=format&fit=crop"
   },
   
+  // YOUTUBE LEARNING
+  {
+    id: 22,
+    layout: SlideLayout.SPLIT_TEXT_LEFT,
+    title: "영상 지식\n흡수",
+    subtitle: "Gemini YouTube Extension",
+    number: "22",
+    theme: 'dark',
+    content: {
+      heading: "Watch Less, Know More",
+      body: [
+        "긴 영상을 시청하는 시간을 획기적으로 줄이세요. 제미나이는 유튜브 영상의 스크립트를 읽고 분석하는 눈을 가졌습니다.",
+        "URL만 입력하면 핵심 내용이 내 손안에 들어옵니다."
+      ],
+      subPoints: [
+        { title: "강의 요약", desc: "1시간짜리 수업 영상도 '핵심 내용 요약해줘' 한 마디면 3분 만에 복습 자료로 변환됩니다." },
+        { title: "초고속 스킬업", desc: "새로운 업무 툴이나 엑셀 사용법 등 긴 튜토리얼 영상에서 내가 필요한 핵심 기술만 빠르게 습득하여 실무에 적용하세요." }
+      ]
+    }
+  },
+  
   // --- EXPANDED PRESENTATION SECTION ---
   
   // 1. PLANNING (Concept)
   {
-    id: 21,
+    id: 23,
     layout: SlideLayout.SPLIT_TEXT_LEFT,
     title: "수업 자료의\n혁명",
     subtitle: "Curriculum Design",
-    number: "21",
+    number: "23",
     theme: 'light',
     content: {
       heading: "Blank Page Syndrome",
@@ -328,11 +369,11 @@ export const SLIDES: SlideContent[] = [
   },
   // 2. PRODUCTION (Google Slides)
   {
-    id: 22,
+    id: 24,
     layout: SlideLayout.LIST,
     title: "GOOGLE SLIDES",
     subtitle: "The Fast Track",
-    number: "22",
+    number: "24",
     theme: 'dark',
     content: {
       heading: "Instant Generation",
@@ -346,11 +387,11 @@ export const SLIDES: SlideContent[] = [
   },
   // 3. ADVANCED (AI Studio)
   {
-    id: 23,
+    id: 25,
     layout: SlideLayout.SPLIT_IMAGE_LEFT,
     title: "AI STUDIO\nFOR PROS",
     subtitle: "Game Changer",
-    number: "23",
+    number: "25",
     theme: 'light',
     content: {
       heading: "Build Your Own Engine",
@@ -362,14 +403,34 @@ export const SLIDES: SlideContent[] = [
     // High tech interface, futuristic
     imagePlaceholder: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1920&auto=format&fit=crop"
   },
+  
+  // NEW SLIDE: THINKING MODE
+  {
+    id: 26,
+    layout: SlideLayout.SPLIT_IMAGE_LEFT,
+    title: "사고(Thinking)\n모드",
+    subtitle: "Unlock High Quality",
+    number: "26",
+    theme: 'light',
+    content: {
+        heading: "Deep Reasoning",
+        body: [
+            "제미나이의 잠재력을 100% 끌어내려면 '사고 모드(Thinking Mode)'를 켜세요.",
+            "AI가 답변을 생성하기 전, 스스로 논리적인 추론 단계를 거치며 훨씬 더 깊이 있고 정교한 결과물을 제공합니다.",
+            "특히 고해상도 이미지 생성이나 복잡한 기획안 작성 시 필수적인 기능입니다."
+        ]
+    },
+    // Brain/Neural network artistic abstract
+    imagePlaceholder: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1920&auto=format&fit=crop"
+  },
 
   // --- TIPS & OUTRO ---
   {
-    id: 24,
+    id: 27,
     layout: SlideLayout.LIST,
     title: "CORE TIPS",
     subtitle: "Pro Tricks",
-    number: "24",
+    number: "27",
     theme: 'light',
     content: {
       heading: "Efficiency Boosters",
@@ -382,11 +443,11 @@ export const SLIDES: SlideContent[] = [
     }
   },
   {
-    id: 25,
+    id: 28,
     layout: SlideLayout.TITLE,
     title: "THANK YOU",
     subtitle: "AI Vocational Training Innovation Guide",
-    number: "25",
+    number: "28",
     theme: 'dark',
     // Team success / High five
     imagePlaceholder: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1920&auto=format&fit=crop"

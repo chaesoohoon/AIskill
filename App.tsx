@@ -70,52 +70,56 @@ const SplitImageLeftSlide: React.FC<{ slide: SlideContent }> = ({ slide }) => (
   </div>
 );
 
-const SplitTextLeftSlide: React.FC<{ slide: SlideContent }> = ({ slide }) => (
-  <div className="h-full w-full flex flex-col md:flex-row">
-    <div className="w-full md:w-1/2 h-full p-12 md:p-24 flex flex-col justify-center border-r border-gray-200">
-        <span className="text-8xl md:text-9xl font-display font-bold text-gray-200 mb-4 block leading-none">
-            {slide.number}
-        </span>
-        <h2 className="text-5xl md:text-7xl font-bold font-display mb-8 uppercase leading-[0.9] tracking-tight">
-            {slide.title}
-        </h2>
-        <p className="text-sm font-bold uppercase tracking-wider mb-12 text-blue-600">
-            {slide.subtitle}
-        </p>
-        <div className="text-xl md:text-2xl leading-relaxed font-sans font-light">
-            {Array.isArray(slide.content?.body) ? slide.content?.body[0] : slide.content?.body}
-        </div>
+const SplitTextLeftSlide: React.FC<{ slide: SlideContent }> = ({ slide }) => {
+  const isDark = slide.theme === 'dark';
+  
+  return (
+    <div className="h-full w-full flex flex-col md:flex-row">
+      <div className={`w-full md:w-1/2 h-full p-12 md:p-24 flex flex-col justify-center border-r ${isDark ? 'border-white/10' : 'border-gray-200'}`}>
+          <span className={`text-8xl md:text-9xl font-display font-bold mb-4 block leading-none ${isDark ? 'text-white/20' : 'text-gray-200'}`}>
+              {slide.number}
+          </span>
+          <h2 className="text-5xl md:text-7xl font-bold font-display mb-8 uppercase leading-[0.9] tracking-tight">
+              {slide.title}
+          </h2>
+          <p className="text-sm font-bold uppercase tracking-wider mb-12 text-blue-600">
+              {slide.subtitle}
+          </p>
+          <div className="text-xl md:text-2xl leading-relaxed font-sans font-light">
+              {Array.isArray(slide.content?.body) ? slide.content?.body[0] : slide.content?.body}
+          </div>
+      </div>
+      <div className={`w-full md:w-1/2 h-full p-12 md:p-24 flex flex-col justify-center ${isDark ? 'bg-white/5' : 'bg-gray-50'}`}>
+         <div className="space-y-12">
+            {Array.isArray(slide.content?.body) && slide.content.body.slice(1).map((point, idx) => (
+               <motion.div 
+                 key={idx}
+                 initial={{ opacity: 0, y: 20 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 transition={{ delay: 0.2 + idx * 0.1 }}
+                 className="border-l-4 border-current pl-8"
+               >
+                  <p className="text-2xl md:text-3xl font-sans font-light leading-relaxed">{point}</p>
+               </motion.div>
+            ))}
+            {/* Fallback if body is string or subpoints exist in this layout context */}
+            {slide.content?.subPoints?.map((point, idx) => (
+               <motion.div 
+                 key={idx}
+                 initial={{ opacity: 0, y: 20 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 transition={{ delay: 0.2 + idx * 0.1 }}
+                 className="border-l-4 border-current pl-8"
+               >
+                  <h4 className="text-2xl font-display font-bold mb-2 uppercase">{point.title}</h4>
+                  <p className={`text-lg leading-relaxed font-sans ${isDark ? 'opacity-80' : 'text-gray-600'}`}>{point.desc}</p>
+               </motion.div>
+            ))}
+         </div>
+      </div>
     </div>
-    <div className="w-full md:w-1/2 h-full p-12 md:p-24 bg-gray-50 flex flex-col justify-center">
-       <div className="space-y-12">
-          {Array.isArray(slide.content?.body) && slide.content.body.slice(1).map((point, idx) => (
-             <motion.div 
-               key={idx}
-               initial={{ opacity: 0, y: 20 }}
-               animate={{ opacity: 1, y: 0 }}
-               transition={{ delay: 0.2 + idx * 0.1 }}
-               className="border-l-4 border-black pl-8"
-             >
-                <p className="text-2xl md:text-3xl font-sans font-light leading-relaxed">{point}</p>
-             </motion.div>
-          ))}
-          {/* Fallback if body is string or subpoints exist in this layout context */}
-          {slide.content?.subPoints?.map((point, idx) => (
-             <motion.div 
-               key={idx}
-               initial={{ opacity: 0, y: 20 }}
-               animate={{ opacity: 1, y: 0 }}
-               transition={{ delay: 0.2 + idx * 0.1 }}
-               className="border-l-4 border-black pl-8"
-             >
-                <h4 className="text-2xl font-display font-bold mb-2 uppercase">{point.title}</h4>
-                <p className="text-lg text-gray-600 leading-relaxed font-sans">{point.desc}</p>
-             </motion.div>
-          ))}
-       </div>
-    </div>
-  </div>
-);
+  );
+};
 
 const GridSlide: React.FC<{ slide: SlideContent }> = ({ slide }) => (
   <div className="h-full w-full p-8 md:p-20 flex flex-col justify-center">
@@ -283,7 +287,7 @@ const App: React.FC = () => {
       </div>
 
       {/* Main Slide Area */}
-      <AnimatePresence initial={false} custom={direction}>
+      <AnimatePresence initial={false} custom={direction} mode="popLayout">
         <motion.div
           key={currentSlideIndex}
           custom={direction}
